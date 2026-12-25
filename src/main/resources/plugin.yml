@@ -1,0 +1,65 @@
+name: EmeraldVault
+version: '${project.version}'
+main: dev.lukasbsr.emeraldvault.EmeraldVault
+api-version: '1.21'
+authors: [ LukasBSR ]
+description: A virtual emerald bank for survival servers with leveling, interest, and more.
+
+softdepend:
+  - Vault
+  - PlaceholderAPI
+  - Essentials
+
+commands:
+  balance:
+    description: View your bank and hand balance.
+    aliases: [ bal ]
+    usage: /balance
+    permission: emeraldvault.use
+  bank:
+    description: Open the bank GUI or run player bank commands.
+    usage: /bank [help|upgrade|autodeposit|bankfund]
+    permission: emeraldvault.use
+  emeraldvault:
+    description: EmeraldVault admin commands.
+    aliases: [ emv ]
+    usage: /emeraldvault [help|reload|info|add|remove|set|level|addall|removeall|resetall PASSWORD|db]
+    permission: emeraldvault.admin
+  deposit:
+    description: Deposit emeralds into your bank.
+    usage: /deposit [all|half|<amount>]
+    permission: emeraldvault.use
+  withdraw:
+    description: Withdraw emeralds from your bank.
+    usage: /withdraw [all|half|<amount>]
+    permission: emeraldvault.use
+  pay:
+    description: Pay bank balance to another player.
+    usage: /pay <player> <amount>
+    permission: emeraldvault.use
+  interest:
+    description: View time until next interest payout.
+    usage: /interest
+    permission: emeraldvault.use
+  baltop:
+    description: View top bank balances.
+    usage: /baltop
+    permission: emeraldvault.use
+
+permissions:
+  emeraldvault.*:
+    description: Grants all EmeraldVault permissions.
+    default: op
+    children:
+      emeraldvault.use: true
+      emeraldvault.admin: true
+      emeraldvault.bypass.transferlevel: true
+  emeraldvault.use:
+    description: Access to basic bank commands.
+    default: true
+  emeraldvault.admin:
+    description: Access to admin bank commands.
+    default: op
+  emeraldvault.bypass.transferlevel:
+    description: Bypass the level requirement for transfers.
+    default: op

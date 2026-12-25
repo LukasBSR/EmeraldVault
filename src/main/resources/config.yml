@@ -1,0 +1,256 @@
+# EmeraldVault config
+# Messages are in messages.yml.
+
+currency:
+  # If true, only currency withdrawn from the bank can be deposited/spent as currency.
+  bank-verified-items: false
+  # Text shown after amounts.
+  symbol: "✦"
+
+bank:
+  # Upgrade costs can be paid from bank first or inventory first.
+  # Valid values: BANK_FIRST, HAND_FIRST
+  upgrade-cost-source: BANK_FIRST
+  # Amount used by /withdraw when no amount is given.
+  default-withdraw-amount: 64
+
+bank-gui:
+  # Shows the settings button in the bank GUI. Commands still work when hidden.
+  settings-enabled: true
+  # Maximum transaction history pages. 1 hides page indicators/arrows.
+  transaction-history-pages: 3
+
+world-whitelist:
+  # If enabled, EmeraldVault only works in these worlds.
+  enabled: true
+  worlds: ['world', 'world_nether', 'world_the_end']
+
+admin:
+  # ============================================================
+  # IMPORTANT: Change this password before using /emv resetall.
+  # ============================================================
+  # Required password for /emv resetall. Do not share this with normal players.
+  resetall-password: "CONFIRM"
+
+auto-deposit:
+  # Master switch for auto-deposit.
+  enabled: true
+  # Default value for newly created accounts.
+  enabled-by-default: true
+  # Allows players to toggle auto-deposit in the settings GUI or command.
+  player-toggle-allowed: true
+
+interest:
+  # Master switch for interest payouts.
+  enabled: true
+  payout:
+    # Active payout schedule: HOURLY, DAILY, WEEKLY, or MONTHLY.
+    mode: WEEKLY
+    # Timezone used for scheduled payouts.
+    timezone: "UTC"
+    # HOURLY mode uses hour + minute as the repeating interval.
+    # Example: hour 1 and minute 30 pays every 1 hour and 30 minutes.
+    # DAILY mode pays at hour:minute every day.
+    # WEEKLY mode pays on day at hour:minute.
+    # MONTHLY mode pays on the first or last day of the month at hour:minute.
+    #
+    # Weekly payout day. Use MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, or SUNDAY.
+    day: "FRIDAY"
+    # Payout time or hourly interval, depending on mode.
+    hour: 20
+    minute: 0
+    # Monthly payout day: FIRST_DAY or LAST_DAY.
+    monthly: LAST_DAY
+  # Player must be online for this percent of the payout window to receive interest.
+  # Example: 5.0 means 5% of the week. 0 disables the activity requirement.
+  required-online-percent: 5.0
+  # Maximum amount earned per payout. 0 means unlimited.
+  max-payout: 500
+
+savings:
+  # Enables the savings account system. Players still need the INTEREST_ACCOUNT unlock.
+  enabled: true
+  # What happens when savings cannot hold all interest: SKIP or PAY_TO_BANK.
+  interest-overflow: SKIP
+  # Enables the delay for deposits into savings and withdrawals out of savings.
+  transfer-delay-enabled: true
+  # Delay for deposits into savings and withdrawals out of savings.
+  transfer-delay-hours: 24
+  # Test override in seconds. 0 means use transfer-delay-hours.
+  transfer-delay-seconds: 0
+
+transfers:
+  # Master switch for /pay and transfer GUI.
+  enabled: true
+
+villager-trading:
+  bank-funded-inputs:
+    # Lets the bank cover missing emeralds in villager trades.
+    enabled: true
+    # Allows players to toggle bank-funded trades in settings or command.
+    player-toggle-allowed: true
+
+database:
+  sqlite:
+    # SQLite database file inside the plugin folder.
+    file: emeraldvault.db
+  transaction-pruning:
+    # Automatically deletes transaction history older than the visible history pages.
+    # This prevents the database from growing forever.
+    enabled: true
+    # Extra hidden pages to keep per player beyond bank-gui.transaction-history-pages.
+    # 0 means keep only what users can page through.
+    keep-extra-pages: 0
+
+formatting:
+  # Separator for full numbers. "." makes 1000 display as 1.000.
+  thousands-separator: "."
+  compact:
+    # Decimal places for short numbers. Valid values: 0, 1, or 2.
+    decimals: 2
+    # Short number formats. Example: 1359 becomes 1.35k.
+    thousands:
+      threshold: 1000
+      suffix: "k"
+    millions:
+      threshold: 1000000
+      suffix: "m"
+    billions:
+      threshold: 1000000000
+      suffix: "b"
+
+# Bank levels are cumulative: unlocks from lower levels still apply at higher levels.
+# You can add or remove levels. Keep level numbers as whole numbers.
+#
+# All unlock names:
+# DEPOSIT              - Allows deposits.
+# WITHDRAW             - Allows withdrawals.
+# BALANCE              - Allows balance checks.
+# INTEREST             - Allows interest payouts.
+# TRANSFERS            - Allows /pay and GUI transfers.
+# TRANSACTION_HISTORY  - Allows transaction history GUI.
+# AUTO_DEPOSIT_TOGGLE  - Allows players to toggle auto-deposit.
+# INTEREST_ACCOUNT     - Allows the savings account.
+# BANK_FUNDED_TRADES   - Allows bank-funded villager trades.
+#
+# Multi-item upgrade costs:
+# upgrade-cost-items:
+#   items: [DIAMOND, NETHER_STAR]
+#   amounts: [2, 4]
+# This requires 2 diamonds and 4 nether stars.
+#
+# Optional PlaceholderAPI level requirements:
+# placeholder-requirements:
+#   placeholders: ["%auraskills_level_fishing%", "%auraskills_level_farming%"]
+#   display-names: ["Fishing", "Farming"]
+#   values: [1, 2]
+# This requires fishing level 1 and farming level 2.
+# Use [''] and [0] to disable PlaceholderAPI requirements for that level.
+levels:
+  1:
+    bank-cap: 100
+    savings-cap: 0
+    online-interest-rate: 0.0
+    offline-interest-rate: 0.0
+    upgrade-cost-currency: 50
+    upgrade-cost-items:
+      items: ['']
+      amounts: [0]
+    placeholder-requirements:
+      placeholders: ['']
+      display-names: ['']
+      values: [0]
+    unlocks:
+      - DEPOSIT
+      - WITHDRAW
+      - BALANCE
+  2:
+    bank-cap: 500
+    savings-cap: 0
+    online-interest-rate: 0.5
+    offline-interest-rate: 0.0
+    upgrade-cost-currency: 200
+    upgrade-cost-items:
+      items: ['']
+      amounts: [0]
+    placeholder-requirements:
+      placeholders: ['']
+      display-names: ['']
+      values: [0]
+    unlocks:
+      - INTEREST
+      - TRANSFERS
+      - TRANSACTION_HISTORY
+  3:
+    bank-cap: 1500
+    savings-cap: 0
+    online-interest-rate: 1.0
+    offline-interest-rate: 0.2
+    upgrade-cost-currency: 500
+    upgrade-cost-items:
+      items: ['']
+      amounts: [0]
+    placeholder-requirements:
+      placeholders: ['']
+      display-names: ['']
+      values: [0]
+    unlocks:
+      - AUTO_DEPOSIT_TOGGLE
+  4:
+    bank-cap: 4000
+    savings-cap: 1000
+    online-interest-rate: 1.5
+    offline-interest-rate: 0.4
+    upgrade-cost-currency: 1000
+    upgrade-cost-items:
+      items: ['']
+      amounts: [0]
+    placeholder-requirements:
+      placeholders: ['']
+      display-names: ['']
+      values: [0]
+    unlocks:
+      - INTEREST_ACCOUNT
+  5:
+    bank-cap: 8000
+    savings-cap: 3000
+    online-interest-rate: 2.0
+    offline-interest-rate: 0.6
+    upgrade-cost-currency: 2000
+    upgrade-cost-items:
+      items: [NETHER_STAR]
+      amounts: [1]
+    placeholder-requirements:
+      placeholders: ['']
+      display-names: ['']
+      values: [0]
+    unlocks: ['']
+  6:
+    bank-cap: 15000
+    savings-cap: 6000
+    online-interest-rate: 2.5
+    offline-interest-rate: 0.8
+    upgrade-cost-currency: 4000
+    upgrade-cost-items:
+      items: [NETHER_STAR]
+      amounts: [2]
+    placeholder-requirements:
+      placeholders: ['']
+      display-names: ['']
+      values: [0]
+    unlocks: ['']
+  7:
+    bank-cap: 30000
+    savings-cap: 12000
+    online-interest-rate: 3.0
+    offline-interest-rate: 1.0
+    upgrade-cost-currency: 8000
+    upgrade-cost-items:
+      items: [NETHER_STAR]
+      amounts: [3]
+    placeholder-requirements:
+      placeholders: ['']
+      display-names: ['']
+      values: [0]
+    unlocks:
+      - BANK_FUNDED_TRADES

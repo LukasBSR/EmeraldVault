@@ -1,0 +1,66 @@
+# EmeraldVault messages
+#
+# Use & color codes. Placeholders such as {amount}, {player}, and {time}
+# are replaced by the plugin where that message is used.
+#
+# User-facing messages intentionally do not include the prefix.
+# Admin/system command messages use the prefix from this file.
+
+messages:
+  prefix: "&6✦ &a&lEmerald&6&lVault &8| "
+
+  balance: "&7Balance: &a{bank}"
+  balance-with-hand: "&7Bank: &a{bank} &8| &7Hand: &a{hand} &8| &6Total: &a{total}"
+  balance-other: "&6{player}&7: &a{bank}"
+
+  deposit-success: "&7Moved &a{amount} &7to your &6bank&7."
+  deposit-cap-reached: "&7Your &6bank &7is full. Upgrade to store more."
+  deposit-no-items: "&7You do not have any &6{currency}&7."
+
+  withdraw-success: "&7Withdrew &a{amount} &7from your &6bank&7."
+  withdraw-no-balance: "&7You do not have enough in your &6bank&7."
+  withdraw-no-space: "&7Your inventory is full."
+
+  transfer-success: "&7Sent &a{amount} &7to &6{player}&7."
+  transfer-received: "&6{player} &7sent you &a{amount}&7."
+  transfer-received-offline: "&6{player} &7sent &a{amount} &7to your &6bank &7while you were offline."
+  transfer-level-required: "&7Transfers require &6bank level 2&7."
+  transfer-recipient-full: "&7That player's &6bank &7is too full: &a{balance} &8/ &8{cap}&7."
+  transfer-recipient-level-required: "&7That player has not unlocked &6transfers&7."
+  transfers-disabled: "&7Transfers are currently disabled."
+  transfer-self: "&7You cannot transfer funds to yourself."
+
+  upgrade-success: "&7Bank upgraded to &6level &5{level}&7."
+  upgrade-insufficient-funds: "&7Upgrade cost: &a{cost}{item}&7."
+  upgrade-placeholder-required: "&7You do not meet the requirement for this &6bank level&7."
+  upgrade-max-level: "&7Your &6bank &7is already max level."
+
+  interest-payout: "&7Earned &a{amount} &7interest. &7Online: &a{online} &8| &7Offline: &b{offline}"
+  interest-partial-cap: "&7Some &6interest &7was skipped because your &6savings &7is full."
+  interest-skipped-full: "&7Interest skipped because your &6savings &7is full."
+  interest-timer: "&7Next interest payout: &6{time}"
+
+  savings-deposit-success: "&7Queued &a{amount} &7to your &6savings account&7."
+  savings-deposit-failed: "&7Could not move funds to &6savings&7."
+  savings-withdraw-success: "&7Queued &a{amount} &7from &6savings &7to your &6bank&7."
+  savings-withdraw-failed: "&7Could not move funds from &6savings&7."
+  savings-unavailable: "&7Your &6savings account &7isn't available yet."
+  savings-deposit-insufficient: "&7You don't have enough in your &6bank &7to move that."
+  savings-deposit-cap: "&7Your &6savings account &7can't hold that much."
+  savings-withdraw-insufficient: "&7You don't have that much in &6savings&7."
+  savings-withdraw-bank-full: "&7Your &6bank &7doesn't have room for that withdrawal."
+
+  bank-funded-trade: "&7Used &a{amount} &7from your &6bank &7for the trade."
+  bank-funded-no-space: "&7Inventory full. Bank-funded trade cancelled."
+  bank-funded-activated: "&7Bank-funded trades: &aenabled&7."
+  bank-funded-deactivated: "&7Bank-funded trades: &cdisabled&7."
+  bank-funded-not-unlocked: "&7Bank-funded trades require &6bank level 7&7."
+
+  auto-deposit-activated: "&7Auto-deposit: &aenabled&7."
+  auto-deposit-deactivated: "&7Auto-deposit: &cdisabled&7."
+  auto-deposit-not-unlocked: "&7Auto-deposit requires &6bank level 3&7."
+
+  no-permission: "&7You do not have permission."
+  player-not-found: "&7Player not found."
+  invalid-amount: "&7Invalid amount. Use a number, &6all&7, &6half&7, or &61k&7."
+  world-disabled: "&7EmeraldVault is not enabled in this world."
